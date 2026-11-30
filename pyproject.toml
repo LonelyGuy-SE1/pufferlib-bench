@@ -16,6 +16,11 @@ dependencies = [
 
 [project.optional-dependencies]
 cloud = ["modal>=1.0"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
 
 [project.scripts]
 pufferlib-bench = "pufferlib_bench.cli:main"
