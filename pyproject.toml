@@ -1,0 +1,28 @@
+[project]
+name = "pufferlib-bench"
+version = "0.1.0"
+description = "Throughput benchmark for PufferLib against Gymnasium and Stable-Baselines3 vectorization"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "LonelyGuy-SE1", email = "brawlers.assemble@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "gymnasium==0.29.1",
+    "numpy<2.0",
+    "pufferlib==3.0.0",
+    "stable-baselines3==2.1.0",
+    "torch",
+]
+
+[project.optional-dependencies]
+cloud = ["modal>=1.0"]
+
+[project.scripts]
+pufferlib-bench = "pufferlib_bench.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
