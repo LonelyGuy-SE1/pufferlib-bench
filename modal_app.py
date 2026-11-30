@@ -19,7 +19,7 @@ image = (
     .apt_install("build-essential", "git", "swig", "cmake")
     .pip_install(
         "numpy<2.0",
-        "gymnasium[atari,accept-rom-license,box2d]==0.29.1",
+        "gymnasium[atari,accept-rom-license,box2d,mujoco]==0.29.1",
         "torch==2.4.1",
         "stable-baselines3==2.1.0",
         "pufferlib==3.0.0",
@@ -40,7 +40,7 @@ def benchmark(config: dict) -> dict:
 
 @app.local_entrypoint()
 def main(
-    env: str = "breakout",
+    env: str = "montezuma",
     backends: str = ",".join(BACKENDS),
     num_envs: int = 32,
     steps: int = 200_000,

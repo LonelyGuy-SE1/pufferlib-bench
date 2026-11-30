@@ -1,10 +1,11 @@
 from dataclasses import dataclass, field
 
 ENV_PRESETS = {
-    "breakout": "ALE/Breakout-v5",
-    "pong": "ALE/Pong-v5",
+    "montezuma": "ALE/MontezumaRevenge-v5",
+    "pitfall": "ALE/Pitfall-v5",
+    "humanoid": "Humanoid-v4",
     "bipedal": "BipedalWalker-v3",
-    "lunar": "LunarLander-v2",
+    "breakout": "ALE/Breakout-v5",
     "cartpole": "CartPole-v1",
 }
 
@@ -20,7 +21,7 @@ DEFAULT_BACKENDS = (
 
 @dataclass(frozen=True)
 class Config:
-    env: str = ENV_PRESETS["breakout"]
+    env: str = ENV_PRESETS["montezuma"]
     num_envs: int = 32
     steps: int = 200_000
     warmup: int = 3
