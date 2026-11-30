@@ -11,7 +11,10 @@ def gym_creator(env_id: str):
 def puffer_creator(env_id: str):
     import pufferlib.emulation
 
-    def create():
-        return pufferlib.emulation.GymnasiumPufferEnv(env=gym.make(env_id))
+    def create(buf=None, **kwargs):
+        env = gym.make(env_id)
+        if buf is None:
+            return pufferlib.emulation.GymnasiumPufferEnv(env=env)
+        return pufferlib.emulation.GymnasiumPufferEnv(env=env, buf=buf)
 
     return create

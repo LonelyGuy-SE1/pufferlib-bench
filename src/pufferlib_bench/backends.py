@@ -1,3 +1,4 @@
+import os
 from typing import Callable
 
 from .envs import gym_creator, puffer_creator
@@ -32,19 +33,30 @@ def sb3_subproc(env_id: str, num_envs: int, seed: int):
 
 
 def puffer_serial(env_id: str, num_envs: int, seed: int):
-    return _puffer(env_id, num_envs, seed, "Serial")
+    return _puffer(env_id, num_envs, seed, "Serial", num_workers=0)
 
 
 def puffer_multiproc(env_id: str, num_envs: int, seed: int):
-    return _puffer(env_id, num_envs, seed, "Multiprocessing")
+    return _puffer(env_id, num_envs, seed, "Multiprocessing", num_workers=_workers(num_envs))
 
 
-def _puffer(env_id: str, num_envs: int, seed: int, backend_name: str):
+def _workers(num_envs: int) -> int:
+    cores = os.cpu_count() or num_envs
+    for workers in range(min(num_envs, cores), 0, -1):
+        if num_envs % workers == 0:
+            return workers
+    return 1
+
+
+def _puffer(env_id: str, num_envs: int, seed: int, backend_name: str, num_workers: int):
     import pufferlib.vector
 
     make = puffer_creator(env_id)
     backend = getattr(pufferlib.vector, backend_name)
-    return pufferlib.vector.make(make, backend=backend, num_envs=num_envs, seed=seed)
+    kwargs = {"backend": backend, "num_envs": num_envs, "seed": seed}
+    if num_workers:
+        kwargs["num_workers"] = num_workers
+    return pufferlib.vector.make(make, **kwargs)
 
 
 FAMILIES = {

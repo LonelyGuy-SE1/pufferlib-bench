@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "env": "ALE/MontezumaRevenge-v5",
+    "num_envs": 32,
+    "steps": 200000,
+    "warmup": 3,
+    "seed": 0,
+    "python": "3.11.12",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "cpu_count": 24
+  },
+  "results": [
+    {
+      "backend": "gym-sync",
+      "family": "gymnasium",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 96.742869461,
+      "steps_per_sec": 2067.3358265502566,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "gym-async",
+      "family": "gymnasium",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 22.821268575000005,
+      "steps_per_sec": 8763.754711650598,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "sb3-dummy",
+      "family": "stable-baselines3",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 96.34308625100002,
+      "steps_per_sec": 2075.914399077329,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "sb3-subproc",
+      "family": "stable-baselines3",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 31.237279861000047,
+      "steps_per_sec": 6402.606145284159,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "puffer-serial",
+      "family": "pufferlib",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 95.04954189300003,
+      "steps_per_sec": 2104.165848849074,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "puffer-multiproc",
+      "family": "pufferlib",
+      "env": "ALE/MontezumaRevenge-v5",
+      "num_envs": 32,
+      "steps": 200000,
+      "seconds": 10.775181762999978,
+      "steps_per_sec": 18561.171811204502,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "summary": {
+    "backends": 6,
+    "ok": 6,
+    "failed": 0,
+    "best": "puffer-multiproc",
+    "best_steps_per_sec": 18561.171811204502
+  },
+  "markdown": "| backend | family | envs | steps/s | wall (s) | status |\n| --- | --- | --- | --- | --- | --- |\n| puffer-multiproc | pufferlib | 32 | 18,561 (1.00x) | 10.78 | ok |\n| gym-async | gymnasium | 32 | 8,764 (0.47x) | 22.82 | ok |\n| sb3-subproc | stable-baselines3 | 32 | 6,403 (0.34x) | 31.24 | ok |\n| puffer-serial | pufferlib | 32 | 2,104 (0.11x) | 95.05 | ok |\n| sb3-dummy | stable-baselines3 | 32 | 2,076 (0.11x) | 96.34 | ok |\n| gym-sync | gymnasium | 32 | 2,067 (0.11x) | 96.74 | ok |"
+}

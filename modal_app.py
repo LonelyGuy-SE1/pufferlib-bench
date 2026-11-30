@@ -25,8 +25,8 @@ image = (
         "pufferlib==3.0.0",
     )
     .run_commands("AutoROM --accept-license --quiet")
-    .add_local_dir("src", remote_path="/root/src")
     .env({"PYTHONPATH": "/root/src"})
+    .add_local_dir("src", remote_path="/root/src")
 )
 
 
