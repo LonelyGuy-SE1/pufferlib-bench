@@ -1,8 +1,8 @@
 | backend | family | envs | steps/s | wall (s) | status |
 | --- | --- | --- | --- | --- | --- |
-| puffer-multiproc | pufferlib | 32 | 18,561 (1.00x) | 10.78 | ok |
-| gym-async | gymnasium | 32 | 8,764 (0.47x) | 22.82 | ok |
-| sb3-subproc | stable-baselines3 | 32 | 6,403 (0.34x) | 31.24 | ok |
-| puffer-serial | pufferlib | 32 | 2,104 (0.11x) | 95.05 | ok |
-| sb3-dummy | stable-baselines3 | 32 | 2,076 (0.11x) | 96.34 | ok |
-| gym-sync | gymnasium | 32 | 2,067 (0.11x) | 96.74 | ok |
+| puffer-multiproc | pufferlib | 32 | 18,563 (1.00x) | 10.77 | ok |
+| gym-async | gymnasium | 32 | 9,063 (0.49x) | 22.07 | ok |
+| sb3-subproc | stable-baselines3 | 32 | 6,290 (0.34x) | 31.80 | ok |
+| puffer-serial | pufferlib | 32 | 2,082 (0.11x) | 96.04 | ok |
+| sb3-dummy | stable-baselines3 | 32 | 2,080 (0.11x) | 96.15 | ok |
+| gym-sync | gymnasium | 32 | 2,080 (0.11x) | 96.16 | ok |

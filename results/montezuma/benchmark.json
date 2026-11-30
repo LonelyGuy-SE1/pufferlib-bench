@@ -17,8 +17,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 96.742869461,
-      "steps_per_sec": 2067.3358265502566,
+      "seconds": 96.16119542499999,
+      "steps_per_sec": 2079.8410327166544,
       "status": "ok",
       "error": ""
     },
@@ -28,8 +28,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 22.821268575000005,
-      "steps_per_sec": 8763.754711650598,
+      "seconds": 22.067074549999987,
+      "steps_per_sec": 9063.276581897446,
       "status": "ok",
       "error": ""
     },
@@ -39,8 +39,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 96.34308625100002,
-      "steps_per_sec": 2075.914399077329,
+      "seconds": 96.154361325,
+      "steps_per_sec": 2079.9888558773077,
       "status": "ok",
       "error": ""
     },
@@ -50,8 +50,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 31.237279861000047,
-      "steps_per_sec": 6402.606145284159,
+      "seconds": 31.795964483999967,
+      "steps_per_sec": 6290.106409593013,
       "status": "ok",
       "error": ""
     },
@@ -61,8 +61,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 95.04954189300003,
-      "steps_per_sec": 2104.165848849074,
+      "seconds": 96.041163993,
+      "steps_per_sec": 2082.4404003951586,
       "status": "ok",
       "error": ""
     },
@@ -72,8 +72,8 @@
       "env": "ALE/MontezumaRevenge-v5",
       "num_envs": 32,
       "steps": 200000,
-      "seconds": 10.775181762999978,
-      "steps_per_sec": 18561.171811204502,
+      "seconds": 10.774139943000023,
+      "steps_per_sec": 18562.96660875844,
       "status": "ok",
       "error": ""
     }
@@ -83,7 +83,7 @@
     "ok": 6,
     "failed": 0,
     "best": "puffer-multiproc",
-    "best_steps_per_sec": 18561.171811204502
+    "best_steps_per_sec": 18562.96660875844
   },
-  "markdown": "| backend | family | envs | steps/s | wall (s) | status |\n| --- | --- | --- | --- | --- | --- |\n| puffer-multiproc | pufferlib | 32 | 18,561 (1.00x) | 10.78 | ok |\n| gym-async | gymnasium | 32 | 8,764 (0.47x) | 22.82 | ok |\n| sb3-subproc | stable-baselines3 | 32 | 6,403 (0.34x) | 31.24 | ok |\n| puffer-serial | pufferlib | 32 | 2,104 (0.11x) | 95.05 | ok |\n| sb3-dummy | stable-baselines3 | 32 | 2,076 (0.11x) | 96.34 | ok |\n| gym-sync | gymnasium | 32 | 2,067 (0.11x) | 96.74 | ok |"
+  "markdown": "| backend | family | envs | steps/s | wall (s) | status |\n| --- | --- | --- | --- | --- | --- |\n| puffer-multiproc | pufferlib | 32 | 18,563 (1.00x) | 10.77 | ok |\n| gym-async | gymnasium | 32 | 9,063 (0.49x) | 22.07 | ok |\n| sb3-subproc | stable-baselines3 | 32 | 6,290 (0.34x) | 31.80 | ok |\n| puffer-serial | pufferlib | 32 | 2,082 (0.11x) | 96.04 | ok |\n| sb3-dummy | stable-baselines3 | 32 | 2,080 (0.11x) | 96.15 | ok |\n| gym-sync | gymnasium | 32 | 2,080 (0.11x) | 96.16 | ok |"
 }

@@ -1,6 +1,7 @@
 import time
 from dataclasses import asdict, dataclass
 
+import gymnasium as gym
 import numpy as np
 
 
@@ -20,17 +21,24 @@ class Result:
         return asdict(self)
 
 
+def single_space(vec, num_envs: int):
+    space = getattr(vec, "single_action_space", None)
+    if space is not None:
+        return space
+    space = vec.action_space
+    shape = getattr(space, "shape", ())
+    if len(shape) > 1 and shape[0] == num_envs:
+        return gym.spaces.Box(low=space.low[0], high=space.high[0], dtype=space.dtype)
+    return space
+
+
 def sample_actions(vec, num_envs: int, rng: np.random.Generator) -> np.ndarray:
-    single = getattr(vec, "single_action_space", None)
-    if single is not None:
-        if hasattr(single, "n"):
-            return rng.integers(0, single.n, size=num_envs)
-        return np.array([single.sample() for _ in range(num_envs)], dtype=np.float32)
-    batched = vec.action_space
-    sample = batched.sample()
-    if np.ndim(sample) > 0:
-        return np.asarray(sample)
-    return np.array([batched.sample() for _ in range(num_envs)])
+    space = single_space(vec, num_envs)
+    if hasattr(space, "n"):
+        return rng.integers(0, space.n, size=num_envs)
+    low = np.broadcast_to(np.asarray(space.low), (num_envs, *space.shape))
+    high = np.broadcast_to(np.asarray(space.high), (num_envs, *space.shape))
+    return rng.uniform(low, high).astype(np.float32)
 
 
 def measure(vec, num_envs: int, steps: int, warmup: int = 3) -> tuple[int, float]:

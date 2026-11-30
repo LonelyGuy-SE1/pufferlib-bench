@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "env": "Humanoid-v4",
+    "num_envs": 32,
+    "steps": 100000,
+    "warmup": 3,
+    "seed": 0,
+    "python": "3.11.12",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "cpu_count": 21
+  },
+  "results": [
+    {
+      "backend": "gym-sync",
+      "family": "gymnasium",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 65.753788859,
+      "steps_per_sec": 1520.8249096403604,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "gym-async",
+      "family": "gymnasium",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 9.931315753000007,
+      "steps_per_sec": 10069.159262184616,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "sb3-dummy",
+      "family": "stable-baselines3",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 66.364088367,
+      "steps_per_sec": 1506.8390519732611,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "sb3-subproc",
+      "family": "stable-baselines3",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 10.09611655499998,
+      "steps_per_sec": 9904.798489125624,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "puffer-serial",
+      "family": "pufferlib",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 62.96621306399999,
+      "steps_per_sec": 1588.153314831848,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "backend": "puffer-multiproc",
+      "family": "pufferlib",
+      "env": "Humanoid-v4",
+      "num_envs": 32,
+      "steps": 100000,
+      "seconds": 9.127683083000022,
+      "steps_per_sec": 10955.68273905635,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "summary": {
+    "backends": 6,
+    "ok": 6,
+    "failed": 0,
+    "best": "puffer-multiproc",
+    "best_steps_per_sec": 10955.68273905635
+  },
+  "markdown": "| backend | family | envs | steps/s | wall (s) | status |\n| --- | --- | --- | --- | --- | --- |\n| puffer-multiproc | pufferlib | 32 | 10,956 (1.00x) | 9.13 | ok |\n| gym-async | gymnasium | 32 | 10,069 (0.92x) | 9.93 | ok |\n| sb3-subproc | stable-baselines3 | 32 | 9,905 (0.90x) | 10.10 | ok |\n| puffer-serial | pufferlib | 32 | 1,588 (0.14x) | 62.97 | ok |\n| gym-sync | gymnasium | 32 | 1,521 (0.14x) | 65.75 | ok |\n| sb3-dummy | stable-baselines3 | 32 | 1,507 (0.14x) | 66.36 | ok |"
+}
